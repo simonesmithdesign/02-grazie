@@ -1,5 +1,5 @@
 /* GRAZIE — coming soon · OPTION 2 (words on the right, wordmark on the left)
-   Built from Figma frame "Landing Page 10" (1440px wide).
+   Built from Figma frame "Landing Page 4" (1440px wide).
    Desktop/tablet scale from the 1440 design with --u (1 design px).
    Phones (<=700px) get their own layout. */
 
@@ -62,32 +62,26 @@ a { color: inherit; }
   overflow: hidden;
   background: #111;
 }
-.hero-panels { position: absolute; inset: 0; display: flex; }
-.panel {
-  position: relative;
-  height: 100%;
-  background: url("assets/tomatoes.webp") no-repeat;
-  background-size: cover;
+.hero-photo {
+  position: absolute; inset: 0;
+  background: url("assets/hero-garden.webp") center / cover no-repeat;
   animation: panelIn 1.4s var(--ease-out) both;
 }
-.panel::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .5); }
-.panel-l { width: calc(404.3 * var(--u)); background-position: 100% 0; }
-.panel-m { width: calc(630.2 * var(--u)); background-position: 100% 0; animation-delay: .08s; }
-.panel-r { flex: 1; background-position: 22.5% 0; animation-delay: .16s; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .4); }
 
 .headline {
   position: absolute;
   left: 50%;
   top: calc(-20 * var(--u));
-  width: calc(1102.4 * var(--u));
+  width: calc(1233 * var(--u));
   transform: translateX(-50%);
   margin: 0;
   font-family: var(--display);
   font-weight: 700;
-  font-size: calc(89.408 * var(--u));
-  line-height: calc(90.302 * var(--u));
+  font-size: calc(100 * var(--u));
+  line-height: calc(100 * var(--u));
   text-align: center;
-  color: #ecdace;
+  color: #f8e6da;
   z-index: 1;
 }
 .headline .line { display: block; overflow: hidden; }
@@ -101,9 +95,9 @@ a { color: inherit; }
 .stamp {
   position: absolute;
   z-index: 2;
-  width: calc(138.593 * var(--u));
-  left: calc(50% + 93.35 * var(--u));
-  top: calc(156.35 * var(--u));
+  width: calc(146.47 * var(--u));
+  left: calc(50% + 108.39 * var(--u));
+  top: calc(176.15 * var(--u));
   transform: translate(-50%, -50%) rotate(var(--spin, 0deg));
   will-change: transform;
 }
@@ -118,8 +112,8 @@ a { color: inherit; }
   z-index: 1;
   width: calc(257.81 * var(--u));
   height: auto;
-  left: calc(50% - .09 * var(--u));
-  bottom: calc(73.1 * var(--u));
+  left: calc(50% + 2.91 * var(--u));
+  bottom: calc(64.4 * var(--u));
   transform: translateX(-50%);
   animation: fadeUp 1s var(--ease-out) 1.3s both;
 }
@@ -138,8 +132,8 @@ a { color: inherit; }
    the Grazie wordmark sits on the left. Long items wrap onto two lines
    (as on the board); the ticker moves item by item either way. */
 .menu {
-  --fs: calc(49.511 * var(--u));
-  --lh: calc(54.252 * var(--u));
+  --fs: calc(46.987 * var(--u));
+  --lh: calc(51.487 * var(--u));
   --slot: 50%;                      /* highlighted word always sits in the vertical centre */
   background: var(--red-deep);
   overflow: hidden;
@@ -147,8 +141,8 @@ a { color: inherit; }
 .menu-list {
   position: absolute;
   top: 0; bottom: 0;
-  left: calc(50% + 7.99 * var(--u));
-  width: calc(604 * var(--u));
+  left: calc(50% + 23.5 * var(--u));
+  width: calc(573 * var(--u));
   overflow: hidden;
 }
 .menu-track {
@@ -176,41 +170,43 @@ a { color: inherit; }
 
 .menu-mark {
   position: absolute;
-  left: 17.64%;
-  top: 50%;
-  width: calc(195 * var(--u));
+  left: 18.26%;
+  top: calc(50% - 1 * var(--u));
+  width: calc(195.12 * var(--u));
   height: auto;
   transform: translateY(-50%);
 }
 
-/* ---------- 3. FOOTER ---------- */
+/* ---------- 3. FOOTER (559px tall in Figma) ---------- */
 .footer {
   background: var(--blue);
-  padding: 144px 20px 116px;   /* 548px tall in the Figma board */
+  padding: 146px 20px 125px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   font-weight: 600;
 }
-.logo { width: 71px; height: auto; position: relative; left: 8.5px; }
+.logo { width: 71px; height: auto; position: relative; left: .5px; }
 
+/* Address centred; phone ends 140px left of centre, Instagram ends 195px right of centre */
 .contact {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: start;
-  width: fit-content;
-  min-width: min(407px, 100%);
-  max-width: 100%;
+  position: relative;
+  left: .5px;
   margin-top: 26.3px;
   font-size: 12.978px;
   letter-spacing: .6489px;
 }
-.phone { justify-self: start; margin-top: 12px; text-decoration: none; white-space: nowrap; }
-.insta { justify-self: end; margin-top: 9px; text-underline-offset: 2px; white-space: nowrap; }
+.phone, .insta {
+  position: absolute;
+  top: 12.2px;
+  white-space: nowrap;
+  text-underline-offset: 2px;
+}
+.phone { right: calc(50% + 140.5px); }
+.insta { right: calc(50% - 194.5px); }
 .coords {
-  margin: 0 12px;
-  position: relative; left: 8.79px;
+  margin: 0;
   font-size: 17.844px;
   line-height: 20px;
   letter-spacing: .8922px;
@@ -219,8 +215,8 @@ a { color: inherit; }
 .phone:hover, .insta:hover { opacity: .7; }
 
 .curious {
-  margin: 33px 0 0;
-  position: relative; left: 8.5px;
+  margin: 23px 0 0;
+  position: relative; left: .5px;
   font-size: 17.844px;
   letter-spacing: .8922px;
 }
@@ -231,9 +227,8 @@ a { color: inherit; }
   align-items: flex-end;
   width: 314px;
   max-width: 100%;
-  margin-top: 34.5px;
-  left: 10.73px;
-  border-bottom: 0.82px solid var(--cream);
+  margin-top: 44.7px;
+  border-bottom: 0.82px solid rgba(237, 218, 206, .5);   /* Figma: cream line at 50% */
 }
 .signup input {
   flex: 1;
@@ -276,7 +271,7 @@ a { color: inherit; }
 .signup.is-done { border-bottom-color: transparent; }
 .signup.is-done .signup-msg { top: 4px; font-size: 15px; }
 
-.signoff { width: 116px; height: auto; margin-top: 38.3px; position: relative; left: 8px; }
+.signoff { width: 116px; height: auto; margin-top: 37.5px; }
 
 /* Footer pieces rise in when scrolled into view */
 .js .reveal { opacity: 0; translate: 0 16px; transition: opacity .9s var(--ease-out), translate .9s var(--ease-out); }
@@ -288,27 +283,28 @@ a { color: inherit; }
 
 /* ---------- PHONES ---------- */
 @media (max-width: 700px) {
-  .panel-l, .panel-r { display: none; }
-  .panel-m { width: 100%; background-size: cover; background-position: 50% 40%; }
+  .hero-photo { background-image: url("assets/hero-garden-1000.webp"); background-position: 42% 50%; }
 
   .headline {
     width: 100%;
     top: -1.3vw;
     font-size: 7.8vw;
-    line-height: 1.01;
+    line-height: 1;
   }
   .headline .line { white-space: nowrap; }
-  .stamp { width: 11.9vw; left: calc(50% + 7.8vw); top: 13.8vw; }
+  .stamp { width: 11.2vw; left: calc(50% + 7.8vw); top: 13.4vw; }
   .address { width: min(72vw, 300px); left: 50%; bottom: 9%; }
 
   /* Phones: words in a left-aligned column, wordmark in a band at the bottom */
-  .menu { --fs: 7.4vw; --lh: 8.1vw; --slot: 62.5%; } /* = centre of the screen, as the list area stops at 80% */
+  .menu { --fs: 7.4vw; --lh: 8.1vw; --slot: 62.5%; }
   .menu-list { left: 8vw; width: 84vw; bottom: 20%; }
   .menu-mark { left: 50%; top: auto; bottom: 6%; width: 28vw; transform: translateX(-50%); }
 
-  .contact { grid-template-columns: 1fr 1fr; width: 100%; min-width: 0; max-width: 340px; row-gap: 22px; }
+  .contact { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 340px; row-gap: 22px; left: 0; }
+  .phone, .insta { position: static; }
   .coords { grid-column: 1 / -1; grid-row: 1; margin: 0; white-space: normal; }
   .logo, .coords, .curious, .signup, .signoff { left: 0; }
+  .footer { padding: 96px 20px 88px; }
   .phone { justify-self: center; margin: 0; }
   .insta { justify-self: center; margin: 0; }
   .curious { margin-top: 36px; }
